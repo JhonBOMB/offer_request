@@ -1,0 +1,116 @@
+<view class="container">
+  <!-- 顶部 Hero 区域 - 渐变动画背景 -->
+  <view class="hero-section">
+    <view class="hero-bg"></view>
+    <view class="hero-particles">
+      <view class="particle particle-1"></view>
+      <view class="particle particle-2"></view>
+      <view class="particle particle-3"></view>
+    </view>
+    <view class="hero-content">
+      <view class="greeting">
+        <text class="greeting-text">Hello,</text>
+        <text class="greeting-emoji">👋</text>
+      </view>
+      <view class="job-display">
+        <text class="job-label">当前目标</text>
+        <text class="job-title">{{currentJob}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 技能卡片 - 浮动效果 -->
+  <view class="skill-card">
+    <view class="card-header">
+      <view class="card-title">
+        <text class="title-icon">💡</text>
+        <text class="title-text">推荐技能</text>
+      </view>
+      <view class="refresh-btn {{loading ? 'loading' : ''}}" bindtap="fetchSkills">
+        <text class="refresh-icon">↻</text>
+        <text class="refresh-text">{{loading ? '加载中' : '刷新'}}</text>
+      </view>
+    </view>
+    
+    <view class="skill-container">
+      <!-- 骨架屏 -->
+      <view class="skeleton-grid" wx:if="{{loading}}">
+        <view class="skeleton-tag"></view>
+        <view class="skeleton-tag"></view>
+        <view class="skeleton-tag"></view>
+      </view>
+      
+      <!-- 技能标签 -->
+      <view class="skill-tags" wx:elif="{{skills.length > 0}}">
+        <view 
+          class="skill-tag" 
+          wx:for="{{skills}}" 
+          wx:key="*this"
+          style="animation-delay: {{index * 0.1}}s"
+        >
+          <text class="skill-dot"></text>
+          <text class="skill-name">{{item}}</text>
+        </view>
+      </view>
+      
+      <!-- 空状态 -->
+      <view class="empty-box" wx:else>
+        <text class="empty-icon">🎯</text>
+        <text class="empty-text">请先选择目标岗位</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口 - 卡片网格 -->
+  <view class="action-grid">
+    <view class="action-card interview-card" bindtap="goToInterview">
+      <view class="card-glow"></view>
+      <view class="card-icon">💬</view>
+      <view class="card-body">
+        <text class="card-name">模拟面试</text>
+        <text class="card-desc">AI智能陪练</text>
+      </view>
+      <view class="card-arrow">
+        <text>→</text>
+      </view>
+    </view>
+    
+    <view class="action-card resume-card" bindtap="goToResume">
+      <view class="card-glow"></view>
+      <view class="card-icon">📝</view>
+      <view class="card-body">
+        <text class="card-name">智能简历</text>
+        <text class="card-desc">一键生成Word</text>
+      </view>
+      <view class="card-arrow">
+        <text>→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录 - 时间线样式 -->
+  <view class="history-section" wx:if="{{history.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">📊 最近动态</text>
+      <text class="clear-link" bindtap="clearHistory">清空</text>
+    </view>
+    
+    <view class="timeline">
+      <view 
+        class="timeline-item" 
+        wx:for="{{history}}" 
+        wx:key="id"
+        style="animation-delay: {{index * 0.08}}s"
+      >
+        <view class="timeline-dot {{item.type}}"></view>
+        <view class="timeline-content">
+          <text class="timeline-text">{{item.content}}</text>
+          <text class="timeline-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="footer-space"></view>
+</view>

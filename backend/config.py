@@ -1,0 +1,17 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# Coze 配置
+COZE_API_TOKEN = os.getenv("COZE_API_TOKEN", "pat_P0h5oWaFzmwf4rgsV4puSkzKxyfQHKdrW5CvleyxjJogWW8MkXXbGDQ11bNmlMEy")
+
+# 各模块工作的 Workflow ID
+WORKFLOW_ID_JOBS = os.getenv("WORKFLOW_ID_JOBS", "7592274110476501027")
+WORKFLOW_ID_SKILLS = os.getenv("WORKFLOW_ID_SKILLS", "7592276966931660809")
+WORKFLOW_ID_INTERVIEW = os.getenv("WORKFLOW_ID_INTERVIEW", "7592279638409691178")
+WORKFLOW_ID_RESUME = os.getenv("WORKFLOW_ID_RESUME", "7592280930166456354")
+
+# 服务配置
+HOST = "0.0.0.0"
+PORT = 8000

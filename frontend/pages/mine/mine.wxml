@@ -1,0 +1,83 @@
+<view class="container">
+  <!-- 顶部渐变背景 -->
+  <view class="header-bg">
+    <view class="bg-circle circle-1"></view>
+    <view class="bg-circle circle-2"></view>
+  </view>
+
+  <!-- 用户信息卡片 -->
+  <view class="profile-card">
+    <view class="avatar-wrapper">
+      <image 
+        class="avatar" 
+        src="{{userInfo.avatarUrl || '/static/images/default-avatar.png'}}" 
+        mode="aspectFill"
+      />
+      <view class="avatar-badge">✨</view>
+    </view>
+    <text class="nickname">{{userInfo.nickName || '求职者'}}</text>
+    <view class="profile-status">
+      <view class="status-dot"></view>
+      <text class="status-text">准备中</text>
+    </view>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-section">
+    <view class="form-title">
+      <text class="form-icon">📋</text>
+      <text>个人设置</text>
+    </view>
+
+    <view class="form-card">
+      <!-- 专业输入 -->
+      <view class="form-item">
+        <view class="item-label">
+          <text class="label-icon">🎓</text>
+          <text class="label-text">所属专业</text>
+        </view>
+        <input 
+          class="item-input" 
+          placeholder="请输入您的专业" 
+          placeholder-class="placeholder"
+          value="{{major}}" 
+          bindinput="onMajorInput" 
+        />
+      </view>
+
+      <view class="form-divider"></view>
+
+      <!-- 岗位选择 -->
+      <view class="form-item">
+        <view class="item-label">
+          <text class="label-icon">💼</text>
+          <text class="label-text">目标岗位</text>
+        </view>
+        <picker bindchange="onJobChange" value="{{jobIndex}}" range="{{jobs}}">
+          <view class="picker-display {{loading ? 'loading' : ''}}">
+            <text class="picker-value">{{loading ? '加载中...' : (jobs[jobIndex] || '点击选择')}}</text>
+            <text class="picker-arrow">▾</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-save" bindtap="saveProfile">
+      <text class="btn-icon">💾</text>
+      <text class="btn-text">保存信息</text>
+    </button>
+    
+    <button class="btn-reset" bindtap="resetProfile">
+      <text class="btn-text">重置信息</text>
+    </button>
+  </view>
+  
+  <!-- 提示信息 -->
+  <view class="tip-box">
+    <text class="tip-icon">💡</text>
+    <text class="tip-text">选择岗位后，首页将展示对应的推荐技能</text>
+  </view>
+</view>

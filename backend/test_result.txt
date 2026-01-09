@@ -1,0 +1,59 @@
+﻿============================================================
+Coze 工作流连接测试
+============================================================
+
+测试 岗位(JOBS) 工作流...
+  Workflow ID: 7592274110476501027
+  HTTP状态码: 200
+  响应码: 0
+python : Traceback (most rece
+nt call last):
+所在位置 行:1 字符: 1
++ python test_coze.py 2>&1 | 
+Out-File -Encoding utf8 test_
+result.txt; G ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (Traceba  
+  ck (most recent call las   
+ t)::String) [], RemoteEx    
+ception
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+  File "C:\Users\jion\OneDriv
+e\桌面\作业\didaima\backend\test_
+coze.py", line 40, in test_wo
+rkflow
+    print(f'  \u2713 连接成功!')
+UnicodeEncodeError: 'gbk' cod
+ec can't encode character '\u
+2713' in position 2: illegal 
+multibyte sequence
+
+During handling of the above 
+exception, another exception 
+occurred:
+
+Traceback (most recent call l
+ast):
+  File "C:\Users\jion\OneDriv
+e\桌面\作业\didaima\backend\test_
+coze.py", line 67, in <module
+>
+    results['jobs'] = test_wo
+rkflow('岗位(JOBS)', WORKFLOW_I
+DS['jobs'], {})
+                      ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^
+  File "C:\Users\jion\OneDriv
+e\桌面\作业\didaima\backend\test_
+coze.py", line 56, in test_wo
+rkflow
+    print(f'  \u2717 请求失败: {e
+}')
+UnicodeEncodeError: 'gbk' cod
+ec can't encode character '\u
+2717' in position 2: illegal 
+multibyte sequence

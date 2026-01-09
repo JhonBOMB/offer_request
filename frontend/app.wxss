@@ -1,0 +1,248 @@
+/**
+ * Offer助手 - 全局样式
+ * 设计风格: 科技求职 (Tech Career)
+ * 特点: 深邃、现代、充满希望感
+ */
+
+/* CSS 变量定义 */
+page {
+  /* 主色调 - 蓝紫渐变代表希望与科技 */
+  --primary-start: #667eea;
+  --primary-end: #764ba2;
+  --primary-gradient: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
+  
+  /* 强调色 - 活力橙代表机遇 */
+  --accent-color: #ff6b6b;
+  --accent-glow: rgba(255, 107, 107, 0.4);
+  
+  /* 成功色 - 翠绿代表成长 */
+  --success-color: #00d9a5;
+  --success-glow: rgba(0, 217, 165, 0.3);
+  
+  /* 背景色系 */
+  --bg-dark: #0f0f23;
+  --bg-card: rgba(255, 255, 255, 0.98);
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  --bg-page: #f4f6fb;
+  
+  /* 文字色系 */
+  --text-primary: #1a1a2e;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --text-light: #ffffff;
+  
+  /* 阴影层次 */
+  --shadow-sm: 0 2rpx 8rpx rgba(102, 126, 234, 0.08);
+  --shadow-md: 0 8rpx 24rpx rgba(102, 126, 234, 0.12);
+  --shadow-lg: 0 16rpx 48rpx rgba(102, 126, 234, 0.18);
+  --shadow-xl: 0 24rpx 64rpx rgba(102, 126, 234, 0.25);
+  --shadow-glow: 0 0 40rpx rgba(102, 126, 234, 0.35);
+  
+  /* 圆角 */
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 32rpx;
+  --radius-xl: 48rpx;
+  --radius-full: 9999rpx;
+  
+  /* 动画时长 */
+  --duration-fast: 0.15s;
+  --duration-normal: 0.3s;
+  --duration-slow: 0.5s;
+  --duration-slower: 0.8s;
+  
+  /* 缓动函数 */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* 页面基础样式 */
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 
+    'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  line-height: 1.6;
+  font-size: 28rpx;
+}
+
+/* 全局容器 */
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* 通用卡片样式 */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 32rpx;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--duration-normal) var(--ease-out-expo),
+              box-shadow var(--duration-normal) var(--ease-out-expo);
+}
+
+.card:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 玻璃态卡片 */
+.glass-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+}
+
+/* 渐变按钮 */
+.btn-primary {
+  background: var(--primary-gradient);
+  color: var(--text-light);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 28rpx 56rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+              box-shadow var(--duration-fast) var(--ease-out-expo);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left var(--duration-slow) var(--ease-out-expo);
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:active::before {
+  left: 100%;
+}
+
+/* 脉冲动画 */
+@keyframes pulse {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+/* 浮动动画 */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+/* 闪烁动画 */
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 淡入上滑动画 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 缩放弹入动画 */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 旋转动画 */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 渐变背景动画 */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 辉光效果 */
+.glow {
+  position: relative;
+}
+
+.glow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  filter: blur(40rpx);
+  opacity: 0.4;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+/* 装饰性圆点 */
+.dot-decoration {
+  position: absolute;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--accent-color);
+  opacity: 0.6;
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  background: rgba(102, 126, 234, 0.1);
+  color: var(--primary-start);
+  border-radius: var(--radius-full);
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.tag-success {
+  background: rgba(0, 217, 165, 0.1);
+  color: var(--success-color);
+}
+
+.tag-accent {
+  background: rgba(255, 107, 107, 0.1);
+  color: var(--accent-color);
+}
